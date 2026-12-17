@@ -28,6 +28,10 @@ def check(line: str) -> None:
     """Enforce the 1-to-280 character single-line gate."""
     if len(INGREDIENTS) != 3:
         raise ValueError("the confession needs exactly 3 ingredients")
+    if len(set(INGREDIENTS)) != 3 or any(not item.strip() for item in INGREDIENTS):
+        raise ValueError("the 3 ingredients must be distinct and non-blank")
+    if RAN_AT not in line:
+        raise ValueError("the confession must name the minute it ran")
     if not line.strip():
         raise ValueError("line must not be only whitespace")
     if "\n" in line or "\r" in line:
